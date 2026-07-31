@@ -1,0 +1,16 @@
+# Entornos virtuales
+.venv/
+.venv-2/
+
+# Datos crudos y procesados (NO subir al repo público)
+data/
+*.parquet
+*.csv
+
+# Archivos de configuración con contraseñas locales
+.streamlit/secrets.toml
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.ipynb

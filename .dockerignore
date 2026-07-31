@@ -1,0 +1,13 @@
+# Ignorar entornos virtuales
+.venv/
+.venv-2/
+
+# Ignorar datos crudos pesados (solo necesitamos la carpeta processed)
+data/raw/
+
+# Ignorar archivos de caché de Python
+__pycache__/
+*.pyc
+
+# Ignorar notebooks
+*.ipynb
