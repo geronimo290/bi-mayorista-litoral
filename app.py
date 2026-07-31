@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd 
 import numpy as np
 import plotly.express as px
+import os
 
 # 1. Condiguracion de la pagina de Streamlit
 
@@ -12,17 +13,69 @@ st.set_page_config(
     initial_sidebar_state='expanded'
 )
 
+# --- 1. SISTEMA DE AUTENTICACIÓN NATIVO ---
+# Inicializamos la variable de sesión si no existe
+if "logeado" not in st.session_state:
+    st.session_state["logeado"] = False
+
+# Función para cerrar sesión
+def cerrar_sesion():
+    st.session_state["logeado"] = False
+
+# Si no está logeado, mostramos el formulario y frenamos el resto
+if not st.session_state["logeado"]:
+    st.title("🔒 Acceso al Dashboard")
+    st.markdown("Por favor, ingresá tus credenciales para acceder al servicio de BI.")
+    
+    with st.form("login_form"):
+        usuario = st.text_input("Usuario")
+        clave = st.text_input("Contraseña", type="password")
+        submit = st.form_submit_button("Ingresar")
+        
+        if submit:
+            # Comparamos con las credenciales limpias en secrets.toml
+            if usuario == st.secrets["credenciales"]["usuario"] and clave == st.secrets["credenciales"]["clave"]:
+                st.session_state["logeado"] = True
+                st.rerun() # Recarga la página y pasa de largo este bloque
+            else:
+                st.error("Usuario o contraseña incorrectos.")
+                
+    st.stop() # Frena la ejecución del código acá abajo si no hay login exitoso
+
+# --- 2. EL DASHBOARD (Solo llega acá si el login fue exitoso) ---
+st.sidebar.title("🏢 Bienvenido, Mayorista Litoral")
+
+#------------------------------------------------------------------#
+
 # 2. Carga de datos con parquet
 @st.cache_data  # hace que el parquet se lea de disco una sola vez
 def load_data():
-    df = pd.read_parquet('data/processed/mayorista_litoral.parquet')
-    return df
+    # Buscamos la variable de entorno. Si no existe (ej. corriendo local), usa la ruta por defecto.
+    ruta_archivo = os.getenv("DATA_PATH", "data/processed/mayorista_litoral.parquet")
+    
+    try:
+        df = pd.read_parquet(ruta_archivo)
+        
+        # Validación extra: ¿El dataframe está vacío?
+        if df.empty:
+            st.error("🚨 La base de datos se cargó, pero no contiene registros.")
+            st.stop()
+            
+        return df
+        
+    except FileNotFoundError:
+        # Fallo elegante si el archivo no está
+        st.error(f"🚨 Error crítico: No se encontró la base de datos en la ruta '{ruta_archivo}'.")
+        st.info("Por favor, verificá que el proceso ETL se haya ejecutado y generado el archivo Parquet.")
+        st.stop() # st.stop() frena la app acá mismo, evitando que los gráficos intenten renderizarse
+        
+    except Exception as e:
+        # Cualquier otro error raro (archivo corrupto, falta de memoria, etc)
+        st.error(f"🚨 Ocurrió un error inesperado al leer los datos: {e}")
+        st.stop()
 
-try:
-    df_master = load_data()
-except FileNotFoundError:
-    st.error("No se encontró el archivo Parquet. Asegurate de haber corrido el ETL primero.")
-    st.stop()
+# Llamamos a la función
+df_master = load_data()
 
 # 3. Menu lateral (sidebar)
 st.sidebar.title("Mayorista del Litoral")
@@ -55,6 +108,10 @@ sucursales_seleccionadas = st.sidebar.multiselect(
     default=sucursales_disponibles                                  
 )
 
+st.sidebar.markdown("---")
+st.sidebar.button("Cerrar sesión", on_click=cerrar_sesion)
+
+
 # 4. Aplicar fitros al data frame
 
 if len(fechas) == 2:
@@ -71,6 +128,11 @@ if len(fechas) == 2:
 else:
     df_filtered = df_master.copy()
 
+if df_filtered.empty:
+    st.warning("⚠️ No hay datos disponibles para la combinación de filtros seleccionada.")
+    st.info("Intentá ampliar el rango de fechas o seleccionar otras sucursales.")
+    st.stop() # Evitamos que el código intente calcular KPIs vacíos y crashee
+    
 # ==========================================
 # RENDERIZADO DEL PANEL 1: RESUMEN COMERCIAL
 # ==========================================
