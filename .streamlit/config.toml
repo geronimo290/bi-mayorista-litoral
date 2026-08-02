@@ -1,0 +1,7 @@
+[theme]
+base = "dark"
+primaryColor = "#33C9C4" # El turquesa para acentos nativos (sliders, etc)
+backgroundColor = "#1A2340" # Fondo general (dark mode)
+secondaryBackgroundColor = "#1E2A4D" # Fondo para el sidebar y elementos nativos
+textColor = "#FFFFFF" # Texto por defecto en blanco
+font = "sans serif"
