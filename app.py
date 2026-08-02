@@ -220,7 +220,7 @@ if panel_seleccionado == "Resumen Comercial":
         fig_line = px.line(df_temporal, x='date', y='volumen_ventas',
                            color_discrete_sequence=['#33C9C4'])
         fig_line.update_layout(
-            paper_bgcolor='#000000', plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='#1E2A4D', plot_bgcolor='rgba(0,0,0,0)',
             font=dict(color='#FFFFFF'), margin=dict(l=20, r=20, t=20, b=20)
         )
         st.plotly_chart(fig_line, use_container_width=True)
@@ -306,7 +306,7 @@ elif panel_seleccionado == "Inteligencia de Negocios (KPIs)":
         fig_promo.update_layout(
             paper_bgcolor='#000000', plot_bgcolor='rgba(0,0,0,0)',
             font=dict(color='#1B2440'), margin=dict(l=20, r=20, t=20, b=20),
-            legend=dict(font=dict(color='#1B2440'), bgcolor='rgba(0,0,0,0)', title_text='')
+            legend=dict(font=dict(color='#FFFFFF'), bgcolor='rgba(0,0,0,0)', title_text='')
         )
         st.plotly_chart(fig_promo, use_container_width=True)
         insight_box(
