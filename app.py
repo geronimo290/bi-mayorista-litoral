@@ -220,7 +220,7 @@ if panel_seleccionado == "Resumen Comercial":
         fig_line = px.line(df_temporal, x='date', y='volumen_ventas',
                            color_discrete_sequence=['#33C9C4'])
         fig_line.update_layout(
-            paper_bgcolor='#1E2A4D', plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='#000000', plot_bgcolor='rgba(0,0,0,0)',
             font=dict(color='#FFFFFF'), margin=dict(l=20, r=20, t=20, b=20)
         )
         st.plotly_chart(fig_line, use_container_width=True)
@@ -235,7 +235,7 @@ if panel_seleccionado == "Resumen Comercial":
         fig_bar_h = px.bar(df_sucursales, x='volumen_ventas', y='sucursal', orientation='h',
                            color_discrete_sequence=['#4A6CD4'])
         fig_bar_h.update_layout(
-            paper_bgcolor='#F5F7FB', plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='#000000', plot_bgcolor='rgba(0,0,0,0)',
             font=dict(color='#1B2440'), margin=dict(l=20, r=20, t=20, b=20)
         )
         st.plotly_chart(fig_bar_h, use_container_width=True)
@@ -250,7 +250,7 @@ if panel_seleccionado == "Resumen Comercial":
     fig_bar_v = px.bar(df_categorias, x='categoria', y='volumen_ventas',
                        color_discrete_sequence=['#33C9C4'])
     fig_bar_v.update_layout(
-        paper_bgcolor='#F5F7FB', plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='#000000', plot_bgcolor='rgba(0,0,0,0)',
         font=dict(color='#1B2440'), margin=dict(l=20, r=20, t=20, b=20)
     )
     st.plotly_chart(fig_bar_v, use_container_width=True)
@@ -304,7 +304,7 @@ elif panel_seleccionado == "Inteligencia de Negocios (KPIs)":
         fig_promo = px.bar(promo_agrupado, x='categoria', y='volumen_ventas', color='estado_promo', barmode='group',
                            color_discrete_map={'Con Promoción': '#33C9C4', 'Sin Promoción': '#2A3350'})
         fig_promo.update_layout(
-            paper_bgcolor='#F5F7FB', plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='#000000', plot_bgcolor='rgba(0,0,0,0)',
             font=dict(color='#1B2440'), margin=dict(l=20, r=20, t=20, b=20),
             legend=dict(font=dict(color='#1B2440'), bgcolor='rgba(0,0,0,0)', title_text='')
         )
@@ -321,7 +321,7 @@ elif panel_seleccionado == "Inteligencia de Negocios (KPIs)":
                          color_discrete_map={'Feriado': '#33C9C4', 'Normal': '#4A6CD4'})
         fig_box.update_layout(
             paper_bgcolor='#1E2A4D', plot_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#000000'), margin=dict(l=20, r=20, t=20, b=20),
+            font=dict(color='#FFFFFF'), margin=dict(l=20, r=20, t=20, b=20),
             showlegend=False
         )
         st.plotly_chart(fig_box, use_container_width=True)
