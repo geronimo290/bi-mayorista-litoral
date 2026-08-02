@@ -321,7 +321,7 @@ elif panel_seleccionado == "Inteligencia de Negocios (KPIs)":
                          color_discrete_map={'Feriado': '#33C9C4', 'Normal': '#4A6CD4'})
         fig_box.update_layout(
             paper_bgcolor='#1E2A4D', plot_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#FFFFFF'), margin=dict(l=20, r=20, t=20, b=20),
+            font=dict(color='#000000'), margin=dict(l=20, r=20, t=20, b=20),
             showlegend=False
         )
         st.plotly_chart(fig_box, use_container_width=True)
